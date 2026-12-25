@@ -2,18 +2,18 @@
 
 **SAIHM retrieval for LlamaIndex — RAG over a knowledge base you own. Portable, encrypted, provably erasable.**
 
-> ⭐ **[Star SAIHM on GitHub](https://github.com/SAIHM-Admin/saihm-mcp)** and share it — help every agent get portable, provable memory. [Share on X](https://x.com/intent/tweet?text=RAG%20over%20a%20knowledge%20base%20you%20own%20-%20portable%2C%20encrypted%2C%20provably%20erasable%20-%20via%20SAIHM.&url=https%3A%2F%2Fgithub.com%2Fcitw2%2Fsaihm-rag).
+> ⭐ **[Star SAIHM on GitHub](https://github.com/SAIHM-Admin/saihm-mcp)** and share it — help every agent get portable, provable memory. [Share on X](https://x.com/intent/tweet?text=RAG%20over%20a%20knowledge%20base%20you%20own%20-%20portable%2C%20encrypted%2C%20provably%20erasable%20-%20via%20SAIHM.&url=https%3A%2F%2Fgithub.com%2FSAIHM-Admin%2Fsaihm-rag).
 
-A runnable demo of [SAIHM](https://saihm.coti.global) as a [LlamaIndex](https://docs.llamaindex.ai) `BaseRetriever` — the retrieval half of a RAG pipeline. `SaihmRetriever` seals your document chunks into an encrypted corpus you own and retrieves them for a query, so the knowledge base grounding your model is portable across models *and* frameworks, non-custodial, and **provably erasable** (GDPR Art. 17). The same store opens from the core client and from the [LangChain](https://github.com/citw2/saihm-langchain), [CrewAI](https://github.com/citw2/saihm-crewai), [AutoGen](https://github.com/citw2/saihm-autogen), and [LangGraph](https://github.com/citw2/saihm-langgraph) adapters — one store you own, not five silos.
+A runnable demo of [SAIHM](https://saihm.net) as a [LlamaIndex](https://docs.llamaindex.ai) `BaseRetriever` — the retrieval half of a RAG pipeline. `SaihmRetriever` seals your document chunks into an encrypted corpus you own and retrieves them for a query, so the knowledge base grounding your model is portable across models *and* frameworks, non-custodial, and **provably erasable** (GDPR Art. 17). The same store opens from the core client and from the [LangChain](https://github.com/SAIHM-Admin/saihm-langchain), [CrewAI](https://github.com/SAIHM-Admin/saihm-crewai), [AutoGen](https://github.com/SAIHM-Admin/saihm-autogen), and [LangGraph](https://github.com/SAIHM-Admin/saihm-langgraph) adapters — one store you own, not five silos.
 
-> This is **retrieval** over an owned corpus (the RAG knowledge base). For LlamaIndex *chat* memory (`BaseMemory`), and for classic LangChain, see [saihm-langchain](https://github.com/citw2/saihm-langchain).
+> This is **retrieval** over an owned corpus (the RAG knowledge base). For LlamaIndex *chat* memory (`BaseMemory`), and for classic LangChain, see [saihm-langchain](https://github.com/SAIHM-Admin/saihm-langchain).
 
-**No Python cryptography.** All sealing happens in a small bundled **Node sidecar** (`server.mjs`, built on the same sealing client [`@saihm/mcp-server-pro`](https://www.npmjs.com/package/@saihm/mcp-server-pro) as [demo-claude-code](https://github.com/citw2/demo-claude-code)). Python drives it over [MCP](https://modelcontextprotocol.io) stdio and never holds a key — one audited crypto implementation, not a second one ported to Python.
+**No Python cryptography.** All sealing happens in a small bundled **Node sidecar** (`server.mjs`, built on the same sealing client [`@saihm/mcp-server-pro`](https://www.npmjs.com/package/@saihm/mcp-server-pro) as [demo-claude-code](https://github.com/SAIHM-Admin/demo-claude-code)). Python drives it over [MCP](https://modelcontextprotocol.io) stdio and never holds a key — one audited crypto implementation, not a second one ported to Python.
 
 ## Run it
 
 ```
-git clone https://github.com/citw2/saihm-rag
+git clone https://github.com/SAIHM-Admin/saihm-rag
 cd saihm-rag
 
 npm install                                  # the Node sidecar (does the sealing)
@@ -78,11 +78,11 @@ A per-vendor or per-framework "knowledge base" locks your retrieval corpus in on
 
 The local sandbox is a throwaway stand-in so you can try the protocol offline — it is **not** the SAIHM service and stores nothing beyond the current process. To run against the real, hosted, blind endpoint:
 
-1. **Start free — no card.** Run `npx -y @saihm/mcp-server-pro free-join` once to activate a **free tier** (a one-time, lifetime allowance) on an identity you hold. For production, **[Join SAIHM](https://saihm.coti.global/join)** for a paid Pro membership and onboard to obtain a JWT.
+1. **Start free — no card.** Run `npx -y @saihm/mcp-server-pro free-join` once to activate a **free tier** (a one-time, lifetime allowance) on an identity you hold. For production, **[Join SAIHM](https://saihm.net/join)** for a paid Pro membership and onboard to obtain a JWT.
 2. Set the environment before running, and the same code goes live:
 
    ```
-   export SAIHM_ENDPOINT_URL=https://saihm.coti.global/mcp
+   export SAIHM_ENDPOINT_URL=https://saihm.net/mcp
    export SAIHM_MASTER_SECRET_HEX=<at least 64 hex chars, generated and held only by you>
    export SAIHM_TIER=FREE                      # free tier (after the free-join above)
    # …or a paid Pro membership instead:
@@ -100,14 +100,14 @@ Your master secret never leaves your machine; the endpoint only ever receives ci
 
 ## Built on / see also
 
-- **[saihm-langchain](https://github.com/citw2/saihm-langchain)** — classic LangChain (`BaseChatMessageHistory`) + LlamaIndex chat memory (`BaseMemory`).
-- **[saihm-crewai](https://github.com/citw2/saihm-crewai)** — the same store as a CrewAI `StorageBackend`.
-- **[saihm-autogen](https://github.com/citw2/saihm-autogen)** — the same store as an AutoGen `Memory`.
-- **[saihm-langgraph](https://github.com/citw2/saihm-langgraph)** — the same store as a LangGraph `BaseStore`.
-- **[demo-cross-model-memory](https://github.com/citw2/demo-cross-model-memory)** — one memory across Claude, DeepSeek, Qwen, Kimi, GLM, and GPT.
-- **[demo-claude-code](https://github.com/citw2/demo-claude-code)** — the same sidecar as an MCP server for Claude Code, Cursor, and any MCP host.
-- **[All demos + landing page](https://citw2.github.io/saihm-demos/)**.
-- **Join the protocol:** [saihm.coti.global/join](https://saihm.coti.global/join).
+- **[saihm-langchain](https://github.com/SAIHM-Admin/saihm-langchain)** — classic LangChain (`BaseChatMessageHistory`) + LlamaIndex chat memory (`BaseMemory`).
+- **[saihm-crewai](https://github.com/SAIHM-Admin/saihm-crewai)** — the same store as a CrewAI `StorageBackend`.
+- **[saihm-autogen](https://github.com/SAIHM-Admin/saihm-autogen)** — the same store as an AutoGen `Memory`.
+- **[saihm-langgraph](https://github.com/SAIHM-Admin/saihm-langgraph)** — the same store as a LangGraph `BaseStore`.
+- **[demo-cross-model-memory](https://github.com/SAIHM-Admin/demo-cross-model-memory)** — one memory across Claude, DeepSeek, Qwen, Kimi, GLM, and GPT.
+- **[demo-claude-code](https://github.com/SAIHM-Admin/demo-claude-code)** — the same sidecar as an MCP server for Claude Code, Cursor, and any MCP host.
+- **[All demos + landing page](https://saihm-admin.github.io/saihm-demos/)**.
+- **Join the protocol:** [saihm.net/join](https://saihm.net/join).
 
 ## License
 
